@@ -14,6 +14,7 @@ from .force_link import ForceLink
 from .force_many_body import ForceManyBody
 from .force_position import ForcePosition
 from .graph_background import GraphBackground
+from .horizontal_axis import HorizontalAxis
 from .line_grid3d import LineGrid3D
 from .map_background import MapBackground
 from .map_zoom import MapZoom
@@ -33,6 +34,7 @@ from .text_log_format import TextLogFormat
 from .text_log_rows import TextLogRows
 from .time_axis import TimeAxis
 from .time_panel_blueprint import TimePanelBlueprint
+from .vertical_axis import VerticalAxis
 from .view_blueprint import ViewBlueprint
 from .view_contents import ViewContents
 from .viewport_blueprint import ViewportBlueprint
@@ -53,6 +55,7 @@ __all__ = [
     "ForceManyBody",
     "ForcePosition",
     "GraphBackground",
+    "HorizontalAxis",
     "LineGrid3D",
     "MapBackground",
     "MapZoom",
@@ -72,6 +75,7 @@ __all__ = [
     "TextLogRows",
     "TimeAxis",
     "TimePanelBlueprint",
+    "VerticalAxis",
     "ViewBlueprint",
     "ViewContents",
     "ViewportBlueprint",

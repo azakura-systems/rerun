@@ -12,6 +12,8 @@ mod visualizer_system;
 
 pub use view_class::TensorView;
 
+pub use tensor_slice_to_gpu::colormapped_texture_2d;
+
 /// Information about a dimension of a tensor.
 struct TensorDimension {
     pub size: u64,

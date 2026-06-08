@@ -2,7 +2,7 @@ use re_chunk_store::RowId;
 use re_renderer::renderer::ColormappedTexture;
 use re_renderer::resource_managers::{GpuTexture2D, ImageDataDesc, TextureManager2DError};
 use re_sdk_types::components::GammaCorrection;
-use re_sdk_types::datatypes::TensorData;
+use re_sdk_types::datatypes::{TensorData, TensorDimensionSelection};
 use re_sdk_types::tensor_data::{TensorCastError, TensorDataType};
 use re_viewer_context::ColormapWithRange;
 use re_viewer_context::gpu_bridge::{self, colormap_to_re_renderer};
@@ -43,6 +43,44 @@ pub fn colormapped_texture(
         )),
         shader_decoding: None,
     })
+}
+
+pub fn colormapped_texture_2d(
+    render_ctx: &re_renderer::RenderContext,
+    tensor_data_row_id: RowId,
+    tensor: &TensorData,
+    colormap: &ColormapWithRange,
+    gamma: GammaCorrection,
+    invert_x_axis: bool,
+    invert_y_axis: bool,
+) -> Result<ColormappedTexture, TextureManager2DError<TensorUploadError>> {
+    let slice_selection = TensorSliceSelection {
+        width: Some(
+            TensorDimensionSelection {
+                dimension: 1,
+                invert: invert_x_axis,
+            }
+            .into(),
+        ),
+        height: Some(
+            TensorDimensionSelection {
+                dimension: 0,
+                invert: !invert_y_axis,
+            }
+            .into(),
+        ),
+        indices: Vec::new(),
+        slider: None,
+    };
+
+    colormapped_texture(
+        render_ctx,
+        tensor_data_row_id,
+        tensor,
+        &slice_selection,
+        colormap,
+        gamma,
+    )
 }
 
 fn upload_texture_slice_to_gpu(

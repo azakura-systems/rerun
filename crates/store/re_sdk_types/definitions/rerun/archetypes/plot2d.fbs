@@ -1,0 +1,35 @@
+namespace rerun.archetypes;
+
+/// A static 2D plot with explicit X/Y coordinates.
+///
+/// The X and Y values should always be 1-dimensional tensors with the same length.
+/// Unlike [archetypes.Scalars], the X axis is provided by the data and is not derived
+/// from the active timeline.
+///
+/// \example archetypes/plot2d title="Simple 2D plot"
+table Plot2D (
+  "attr.docs.category": "Plotting",
+  "attr.docs.view_types": "Plot2DView",
+  "attr.rerun.state": "unstable",
+  "attr.rerun.visualizer": "Plot2D",
+  "attr.rust.derive": "PartialEq"
+) {
+  // --- Required ---
+
+  /// The X coordinates. Should always be a 1-dimensional tensor.
+  x: rerun.components.TensorData ("attr.rerun.component_required", "attr.rerun.component_no_ui_edit", order: 1000);
+
+  /// The Y coordinates. Should always be a 1-dimensional tensor with the same length as `x`.
+  y: rerun.components.TensorData ("attr.rerun.component_required", "attr.rerun.component_no_ui_edit", order: 1100);
+
+  // --- Optional ---
+
+  /// Color of the plot series.
+  color: rerun.components.Color ("attr.rerun.component_optional", nullable, order: 2000);
+
+  /// Stroke width of the line series.
+  width: rerun.components.StrokeWidth ("attr.rerun.component_optional", nullable, order: 3000);
+
+  /// Display name of the series.
+  name: rerun.components.Name ("attr.rerun.component_optional", nullable, order: 4000);
+}

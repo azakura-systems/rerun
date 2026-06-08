@@ -1013,6 +1013,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be5eb007b7cacc6c660343e96f650fedf4b5a77512399eb952ca6642cf8d13f7"
 
 [[package]]
+name = "azk_assets"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3aac526960c07556279ac89d7cba7ff6f75806b179cd35db97b79905529d6612"
+dependencies = [
+ "thiserror 2.0.18",
+]
+
+[[package]]
 name = "backtrace"
 version = "0.3.76"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10203,6 +10212,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "re_view_heatmap2d"
+version = "0.33.0"
+dependencies = [
+ "egui",
+ "egui_plot",
+ "re_byte_size",
+ "re_chunk_store",
+ "re_log_types",
+ "re_renderer",
+ "re_sdk_types",
+ "re_tracing",
+ "re_ui",
+ "re_view",
+ "re_view_tensor",
+ "re_viewer_context",
+ "re_viewport_blueprint",
+]
+
+[[package]]
 name = "re_view_map"
 version = "0.33.0"
 dependencies = [
@@ -10229,16 +10257,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "re_view_plot2d"
+version = "0.33.0"
+dependencies = [
+ "ahash",
+ "egui",
+ "egui_plot",
+ "re_byte_size",
+ "re_chunk_store",
+ "re_log_types",
+ "re_plot",
+ "re_sdk_types",
+ "re_tracing",
+ "re_ui",
+ "re_view",
+ "re_viewer_context",
+ "re_viewport_blueprint",
+]
+
+[[package]]
 name = "re_view_spatial"
 version = "0.33.0"
 dependencies = [
  "ahash",
  "anyhow",
  "arrow",
+ "azk_assets",
  "bitflags 2.11.0",
  "bytemuck",
  "egui",
  "glam",
+ "gltf",
  "half",
  "hexasphere",
  "image",
@@ -10250,6 +10299,7 @@ dependencies = [
  "ordered-float 5.1.0",
  "re_arrow_util",
  "re_byte_size",
+ "re_chunk",
  "re_chunk_store",
  "re_component_ui",
  "re_data_ui",
@@ -10486,7 +10536,9 @@ dependencies = [
  "re_view_bar_chart",
  "re_view_dataframe",
  "re_view_graph",
+ "re_view_heatmap2d",
  "re_view_map",
+ "re_view_plot2d",
  "re_view_spatial",
  "re_view_state_timeline",
  "re_view_tensor",

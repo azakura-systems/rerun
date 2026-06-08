@@ -335,22 +335,23 @@ fn visualizer_components(
 
         let value_fn = |ui: &mut egui::Ui, _style| {
             let multiline = false;
-            if let TryShowEditUiResult::Shown { edited_value } =
-                ctx.viewer_ctx.component_ui_registry().try_show_edit_ui(
-                    &ctx.viewer_ctx.blueprint_store_view_ctx(),
-                    ui,
-                    re_viewer_context::EditTarget {
-                        store_id: ctx.viewer_ctx.store_context.blueprint.store_id().clone(),
-                        timepoint: ctx
-                            .viewer_ctx
-                            .store_context
-                            .blueprint_timepoint_for_writes(),
-                        entity_path: instruction.override_path.clone(),
-                    },
-                    raw_current_value_array.as_ref(),
-                    target_component_descr.clone(),
-                    multiline,
-                )
+            if is_ui_editable
+                && let TryShowEditUiResult::Shown { edited_value } =
+                    ctx.viewer_ctx.component_ui_registry().try_show_edit_ui(
+                        &ctx.viewer_ctx.blueprint_store_view_ctx(),
+                        ui,
+                        re_viewer_context::EditTarget {
+                            store_id: ctx.viewer_ctx.store_context.blueprint.store_id().clone(),
+                            timepoint: ctx
+                                .viewer_ctx
+                                .store_context
+                                .blueprint_timepoint_for_writes(),
+                            entity_path: instruction.override_path.clone(),
+                        },
+                        raw_current_value_array.as_ref(),
+                        target_component_descr.clone(),
+                        multiline,
+                    )
             {
                 if edited_value {
                     // Make sure we're in override mode.
@@ -427,6 +428,7 @@ fn visualizer_components(
                         target_component_descr.clone(),
                         &instruction.override_path,
                         raw_current_value_array.clone(),
+                        instruction,
                     );
                 },
             );
@@ -1121,8 +1123,9 @@ fn menu_more(
     component_descr: ComponentDescriptor,
     override_path: &EntityPath,
     raw_current_value: ArrayRef,
+    instruction: &VisualizerInstruction,
 ) {
-    reset_override_button(ctx, ui, component_descr.clone(), override_path);
+    reset_visualizer_override_button(ctx, ui, component_descr.clone(), override_path, instruction);
 
     if ui.button("Make default for current view").clicked() {
         ctx.save_blueprint_array(
@@ -1130,6 +1133,44 @@ fn menu_more(
             component_descr,
             raw_current_value,
         );
+        ui.close();
+    }
+}
+
+fn reset_visualizer_override_button(
+    ctx: &ViewContext<'_>,
+    ui: &mut egui::Ui,
+    component_descr: ComponentDescriptor,
+    override_path: &EntityPath,
+    instruction: &VisualizerInstruction,
+) {
+    let component = component_descr.component;
+    let raw_override = ctx
+        .viewer_ctx
+        .raw_latest_at_in_current_blueprint(override_path, component);
+    let raw_override_default_blueprint = ctx
+        .viewer_ctx
+        .raw_latest_at_in_default_blueprint(override_path, component);
+    let has_custom_mapping = instruction.component_mappings.get(&component)
+        == Some(&VisualizerComponentSource::Override);
+
+    if ui
+        .add_enabled(
+            raw_override != raw_override_default_blueprint || has_custom_mapping,
+            egui::Button::new("Reset override to default blueprint"),
+        )
+        .on_hover_text("Resets the override to what is specified in the default blueprint")
+        .on_disabled_hover_text("Current override is the same as the override specified in the default blueprint (if any)")
+        .clicked()
+    {
+        ctx.reset_blueprint_component(override_path.clone(), component_descr);
+
+        if has_custom_mapping {
+            let mut updated_instruction = instruction.clone();
+            updated_instruction.component_mappings.remove(&component);
+            updated_instruction.write_instruction_to_blueprint(ctx.viewer_ctx);
+        }
+
         ui.close();
     }
 }

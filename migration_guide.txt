@@ -1,0 +1,191 @@
+Azakura Rerun migration guide
+=============================
+
+Scope
+-----
+This fork keeps the public crate and binary as normal Rerun, while adding
+native support for Azakura quadrotor visualization:
+
+- Quad3D: a native spatial archetype/visualizer for quadrotor models.
+- Trail3D: a native spatial archetype/visualizer for historical 3D trails.
+- Plot2D: a native static XY plot archetype/view for explicit X/Y data.
+- Heatmap2D: a native 2D scalar heatmap archetype/view for TensorData with
+  numeric X/Y axes.
+
+Prefer upstream Rerun patterns when rebasing. Avoid reintroducing old external
+extension hooks unless they are independently useful to Rerun.
+
+Native SDK types
+----------------
+Quad3D and Trail3D are defined through the normal Rerun schema/codegen path:
+
+- crates/store/re_sdk_types/definitions/rerun/archetypes/quad3d.fbs
+- crates/store/re_sdk_types/definitions/rerun/archetypes/heatmap2d.fbs
+- crates/store/re_sdk_types/definitions/rerun/archetypes/plot2d.fbs
+- crates/store/re_sdk_types/definitions/rerun/archetypes/trail3d.fbs
+- crates/store/re_sdk_types/definitions/rerun/blueprint/archetypes/horizontal_axis.fbs
+- crates/store/re_sdk_types/definitions/rerun/blueprint/archetypes/vertical_axis.fbs
+- crates/store/re_sdk_types/definitions/rerun/blueprint/views/heatmap2d.fbs
+- crates/store/re_sdk_types/definitions/rerun/blueprint/views/plot2d.fbs
+- crates/store/re_sdk_types/definitions/rerun/components/quad3d_*.fbs
+- crates/store/re_sdk_types/definitions/rerun/components/trail3d_*.fbs
+- crates/store/re_sdk_types/definitions/rerun/datatypes/quad3d_thetas.fbs
+- crates/store/re_sdk_types/definitions/rerun/datatypes/trail3d_*.fbs
+
+Generated Rust, C++, Python, docs, and reflection files are expected to change
+after running re_types_builder. Do not hand-edit generated files unless that is
+already normal for the upstream file.
+
+Rust extension files add ergonomic helpers only:
+
+- crates/store/re_sdk_types/src/archetypes/trail3d_ext.rs
+- crates/store/re_sdk_types/src/datatypes/quad3d_thetas_ext.rs
+- crates/store/re_sdk_types/src/datatypes/trail3d_*_ext.rs
+
+Quad3D's public Rust API lives in:
+
+- crates/store/re_sdk_types/src/quad3d.rs
+
+It is exported as `rerun::Quad3D`, while the generated archetype remains
+available as `rerun::archetypes::Quad3D`. The user-facing API is:
+
+- `Quad3D::from_thetas(...).with_translation(...).with_quaternion(...)`
+- `Quad3D::update_fields().with_translation(...)`
+- `Quad3D::clear_fields()`
+
+`crates/store/re_sdk_types/src/archetypes/quad3d_ext.rs` is intentionally empty
+because the generated archetype should not expose a parallel ergonomic API.
+
+Quad3D transforms are intentionally serialized as normal Transform3D
+translation/quaternion components. This keeps transform inheritance, focus, and
+camera tracking on Rerun's native transform path. Do not reintroduce the old
+frame wrapper types or `from_frame`/`update_frame`.
+
+Plot2D's public Rust API is the generated native archetype API:
+
+- `Plot2D::new(x, y).with_color(...).with_width(...).with_name(...)`
+- `Plot2D::update_fields().with_y(...)`
+- `Plot2D::clear_fields()`
+
+It is exported as `rerun::Plot2D`. X and Y are TensorData-backed 1D vectors
+and are intentionally static data axes, not timeline-derived scalar series.
+
+Heatmap2D's public Rust API is the generated native archetype API:
+
+- `Heatmap2D::new(values).with_x_range(...).with_y_range(...)`
+- `Heatmap2D::new(values).with_value_range(...)`
+- `Heatmap2D::update_fields().with_value_range(...)`
+- `Heatmap2D::clear_fields()`
+
+It is exported as `rerun::Heatmap2D`. Values are TensorData-backed 2D arrays.
+The first tensor dimension maps to the vertical axis and the second tensor
+dimension maps to the horizontal axis. Logged `x_range` and `y_range` are data
+coordinates and intentionally marked `component_no_ui_edit`; the viewer's axis
+range remains editable through blueprint view properties.
+
+Plot2D and Heatmap2D views
+--------------------------
+The viewer implementation lives in:
+
+- crates/viewer/re_view_heatmap2d
+- crates/viewer/re_view_plot2d
+
+They are registered as built-in views in:
+
+- crates/viewer/re_viewer/src/default_views.rs
+
+Both views use egui_plot for native panning/zooming and normal blueprint-backed
+HorizontalAxis/VerticalAxis properties, including `invert` flip toggles for
+both axes. Plot2D also uses the native re_plot legend overlay pattern. Plot2D
+should stay separate from TimeSeries: Plot2D's X axis comes from logged data,
+while TimeSeries uses the active Rerun timeline as the X axis.
+
+Heatmap2D reuses Tensor's colormapped GPU texture upload path and TensorStats
+cache for automatic value ranges. It should keep Tensor-like behavior where a
+single view displays one heatmap entity; if multiple heatmaps resolve into the
+view, show an error instead of layering them. Its texture upload compensates
+for the selected axis inversion so tensor row 0 maps to `y_range.start()` and
+column 0 maps to `x_range.start()`. Its `value_range` component fallback is
+registered in re_component_fallbacks so the renderer and visualizer UI display
+the same automatically computed range when no explicit value range is logged.
+
+Spatial visualizers
+-------------------
+The viewer visualizers live next to existing Spatial3D visualizers:
+
+- crates/viewer/re_view_spatial/src/visualizers/quad3d.rs
+- crates/viewer/re_view_spatial/src/visualizers/trail3d.rs
+
+They are registered in:
+
+- crates/viewer/re_view_spatial/src/visualizers/mod.rs
+- crates/viewer/re_view_spatial/src/view_3d.rs
+
+Quad3D:
+
+- Loads GLB models from azk_assets under `rerun/quad3d`.
+- Prefers `default.glb`, otherwise falls back to the first available `.glb`.
+- Expects model nodes named `body`, `fl_act`, `fr_act`, `rl_act`, `rr_act`.
+- Rotates actuator meshes with `theta.rem_euclid(TAU)`.
+- Uses the body mesh bounds for focus/camera tracking to avoid rotor jitter.
+- Reports missing or invalid models through viewer visualizer errors.
+
+Trail3D:
+
+- Queries recent historical Trail3D points using the configured length window.
+- Supports solid color and magnitude colormap modes.
+- Supports auto/fixed magnitude ranges.
+- Uses native Radius and line rendering.
+- Reports invalid fixed magnitude ranges through viewer visualizer errors.
+
+Viewer UI and blueprint behavior
+--------------------------------
+Quad3D and Trail3D use generated reflection metadata and normal fallback
+providers so the selection panel, source selector, overrides, viewer defaults,
+and blueprint reset behavior work like native Rerun components.
+
+Custom component editors are registered through:
+
+- crates/viewer/re_view_spatial/src/lib.rs
+- crates/viewer/re_viewer/src/app.rs
+
+The selection-panel reset logic in
+`crates/viewer/re_selection_panel/src/visualizer_ui.rs` was adjusted so
+resetting a custom override also clears the matching custom source mapping.
+Without this, edited fields could remain stuck on `Custom` after reset.
+
+The same file also gates inline edit widgets on reflection's `UI_EDITABLE`
+flag. This is required for `component_no_ui_edit` fields such as Plot2D
+coordinates and Heatmap2D values/axis coordinate ranges to remain read-only in
+the visualizer UI.
+
+Assets and dependencies
+-----------------------
+Quad3D model discovery uses:
+
+- azk_assets
+
+The Spatial3D viewer also depends on:
+
+- gltf, for reading Quad3D model node/mesh data.
+- re_chunk, for Trail3D range queries.
+
+Verification
+------------
+Useful checks after rebasing or editing these areas:
+
+- cargo check -p re_sdk_types
+- cargo check -p re_view_heatmap2d
+- cargo check -p re_view_plot2d
+- cargo check -p re_view_spatial
+- cargo check -p re_viewer
+- cargo check -p rerun
+
+Also run the external smoke-test project that logs Quad3D, Trail3D, Plot2D,
+and Heatmap2D before publishing or cutting a release.
+
+Known follow-up
+---------------
+- Quad3D model directory scanning happens on viewer/UI paths. It is acceptable
+  for a small local asset directory, but should become cached/refreshable if
+  model directories grow or live on slow filesystems.

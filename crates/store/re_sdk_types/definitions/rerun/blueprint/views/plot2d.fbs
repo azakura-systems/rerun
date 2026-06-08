@@ -1,0 +1,18 @@
+namespace rerun.blueprint.views;
+
+/// A static 2D plot view.
+table Plot2DView (
+    "attr.rerun.view_identifier": "Plot2D"
+) {
+    /// Configures the horizontal axis of the plot.
+    axis_x: rerun.blueprint.archetypes.HorizontalAxis (order: 500);
+
+    /// Configures the vertical axis of the plot.
+    axis_y: rerun.blueprint.archetypes.VerticalAxis (order: 1000);
+
+    /// Configures the legend of the plot.
+    plot_legend: rerun.blueprint.archetypes.PlotLegend (order: 2000);
+
+    /// Configures the background of the plot.
+    background: rerun.blueprint.archetypes.PlotBackground (order: 3000);
+}

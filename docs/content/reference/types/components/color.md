@@ -41,6 +41,7 @@ UInt32
 * [`LineStrips3D`](../archetypes/line_strips3d.md)
 * [`Mesh3D`](../archetypes/mesh3d.md)
 * [`Pinhole`](../archetypes/pinhole.md)
+* [`Plot2D`](../archetypes/plot2d.md)
 * [`Points2D`](../archetypes/points2d.md)
 * [`Points3D`](../archetypes/points3d.md)
 * [`SeriesLines`](../archetypes/series_lines.md)

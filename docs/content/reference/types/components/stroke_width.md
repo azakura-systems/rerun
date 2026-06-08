@@ -22,4 +22,5 @@ Float32
 
 ## Used by
 
+* [`Plot2D`](../archetypes/plot2d.md)
 * [`SeriesLines`](../archetypes/series_lines.md)

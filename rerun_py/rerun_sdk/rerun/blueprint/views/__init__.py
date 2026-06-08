@@ -5,7 +5,9 @@ from __future__ import annotations
 from .bar_chart_view import BarChartView
 from .dataframe_view import DataframeView
 from .graph_view import GraphView
+from .heatmap2d_view import Heatmap2DView
 from .map_view import MapView
+from .plot2d_view import Plot2DView
 from .spatial2d_view import Spatial2DView
 from .spatial3d_view import Spatial3DView
 from .state_timeline_view import StateTimelineView
@@ -18,7 +20,9 @@ __all__ = [
     "BarChartView",
     "DataframeView",
     "GraphView",
+    "Heatmap2DView",
     "MapView",
+    "Plot2DView",
     "Spatial2DView",
     "Spatial3DView",
     "StateTimelineView",

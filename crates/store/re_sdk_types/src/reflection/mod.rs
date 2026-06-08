@@ -1174,6 +1174,28 @@ fn generate_component_reflection() -> Result<ComponentReflectionMap, Serializati
             },
         ),
         (
+            <Quad3DModel as Component>::name(),
+            ComponentReflection {
+                docstring_md: "The GLB model filename used by [`archetypes.Quad3D`](https://rerun.io/docs/reference/types/archetypes/quad3d).\n\n⚠\u{fe0f} **This type is _unstable_ and may change significantly in a way that the data won't be backwards compatible.**",
+                deprecation_summary: None,
+                custom_placeholder: Some(Quad3DModel::default().to_arrow()?),
+                datatype: Quad3DModel::arrow_datatype(),
+                is_enum: false,
+                verify_arrow_array: Quad3DModel::verify_arrow_array,
+            },
+        ),
+        (
+            <Quad3DThetas as Component>::name(),
+            ComponentReflection {
+                docstring_md: "Quadrotor actuator angles in radians.\n\n⚠\u{fe0f} **This type is _unstable_ and may change significantly in a way that the data won't be backwards compatible.**",
+                deprecation_summary: None,
+                custom_placeholder: Some(Quad3DThetas::default().to_arrow()?),
+                datatype: Quad3DThetas::arrow_datatype(),
+                is_enum: false,
+                verify_arrow_array: Quad3DThetas::verify_arrow_array,
+            },
+        ),
+        (
             <Radius as Component>::name(),
             ComponentReflection {
                 docstring_md: "The radius of something, e.g. a point.\n\nInternally, positive values indicate scene units, whereas negative values\nare interpreted as UI points.\n\nUI points are independent of zooming in Views, but are sensitive to the application UI scaling.\nat 100% UI scaling, UI points are equal to pixels\nThe Viewer's UI scaling defaults to the OS scaling which typically is 100% for full HD screens and 200% for 4k screens.",
@@ -1369,6 +1391,61 @@ fn generate_component_reflection() -> Result<ComponentReflectionMap, Serializati
                 datatype: Timestamp::arrow_datatype(),
                 is_enum: false,
                 verify_arrow_array: Timestamp::verify_arrow_array,
+            },
+        ),
+        (
+            <Trail3DColor as Component>::name(),
+            ComponentReflection {
+                docstring_md: "How a [`archetypes.Trail3D`](https://rerun.io/docs/reference/types/archetypes/trail3d) chooses its color.\n\n⚠\u{fe0f} **This type is _unstable_ and may change significantly in a way that the data won't be backwards compatible.**",
+                deprecation_summary: None,
+                custom_placeholder: Some(Trail3DColor::default().to_arrow()?),
+                datatype: Trail3DColor::arrow_datatype(),
+                is_enum: false,
+                verify_arrow_array: Trail3DColor::verify_arrow_array,
+            },
+        ),
+        (
+            <Trail3DLength as Component>::name(),
+            ComponentReflection {
+                docstring_md: "Trail length for temporal and sequence timelines.\n\n⚠\u{fe0f} **This type is _unstable_ and may change significantly in a way that the data won't be backwards compatible.**",
+                deprecation_summary: None,
+                custom_placeholder: Some(Trail3DLength::default().to_arrow()?),
+                datatype: Trail3DLength::arrow_datatype(),
+                is_enum: false,
+                verify_arrow_array: Trail3DLength::verify_arrow_array,
+            },
+        ),
+        (
+            <Trail3DMagnitude as Component>::name(),
+            ComponentReflection {
+                docstring_md: "A scalar used to color a [`archetypes.Trail3D`](https://rerun.io/docs/reference/types/archetypes/trail3d).\n\n⚠\u{fe0f} **This type is _unstable_ and may change significantly in a way that the data won't be backwards compatible.**",
+                deprecation_summary: None,
+                custom_placeholder: Some(Trail3DMagnitude::default().to_arrow()?),
+                datatype: Trail3DMagnitude::arrow_datatype(),
+                is_enum: false,
+                verify_arrow_array: Trail3DMagnitude::verify_arrow_array,
+            },
+        ),
+        (
+            <Trail3DMagnitudeRange as Component>::name(),
+            ComponentReflection {
+                docstring_md: "How a [`archetypes.Trail3D`](https://rerun.io/docs/reference/types/archetypes/trail3d) chooses its magnitude range.\n\n⚠\u{fe0f} **This type is _unstable_ and may change significantly in a way that the data won't be backwards compatible.**",
+                deprecation_summary: None,
+                custom_placeholder: Some(Trail3DMagnitudeRange::default().to_arrow()?),
+                datatype: Trail3DMagnitudeRange::arrow_datatype(),
+                is_enum: false,
+                verify_arrow_array: Trail3DMagnitudeRange::verify_arrow_array,
+            },
+        ),
+        (
+            <Trail3DPoint as Component>::name(),
+            ComponentReflection {
+                docstring_md: "A 3D point appended to a [`archetypes.Trail3D`](https://rerun.io/docs/reference/types/archetypes/trail3d).\n\n⚠\u{fe0f} **This type is _unstable_ and may change significantly in a way that the data won't be backwards compatible.**",
+                deprecation_summary: None,
+                custom_placeholder: Some(Trail3DPoint::default().to_arrow()?),
+                datatype: Trail3DPoint::arrow_datatype(),
+                is_enum: false,
+                verify_arrow_array: Trail3DPoint::verify_arrow_array,
             },
         ),
         (
@@ -2672,6 +2749,45 @@ fn generate_archetype_reflection() -> ArchetypeReflectionMap {
             },
         ),
         (
+            ArchetypeName::new("rerun.archetypes.Heatmap2D"),
+            ArchetypeReflection {
+                display_name: "Heatmap 2D",
+                deprecation_summary: None,
+                scope: None,
+                view_types: &["Heatmap2DView"],
+                fields: vec![
+                    ArchetypeFieldReflection {
+                        name: "values",
+                        display_name: "Values",
+                        component_type: "rerun.components.TensorData".into(),
+                        docstring_md: "The heatmap scalar values. Should always be a 2-dimensional tensor.",
+                        flags: ArchetypeFieldFlags::REQUIRED,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "x_range",
+                        display_name: "X range",
+                        component_type: "rerun.components.Range1D".into(),
+                        docstring_md: "Numeric coordinate range for the horizontal axis.",
+                        flags: ArchetypeFieldFlags::empty(),
+                    },
+                    ArchetypeFieldReflection {
+                        name: "y_range",
+                        display_name: "Y range",
+                        component_type: "rerun.components.Range1D".into(),
+                        docstring_md: "Numeric coordinate range for the vertical axis.",
+                        flags: ArchetypeFieldFlags::empty(),
+                    },
+                    ArchetypeFieldReflection {
+                        name: "value_range",
+                        display_name: "Value range",
+                        component_type: "rerun.components.ValueRange".into(),
+                        docstring_md: "The expected range of values.\n\nEverything outside of the range is clamped to the range for the purpose of colormapping.\nIf not specified, the range will be automatically estimated from the data.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                ],
+            },
+        ),
+        (
             ArchetypeName::new("rerun.archetypes.Image"),
             ArchetypeReflection {
                 display_name: "Image",
@@ -3193,6 +3309,52 @@ fn generate_archetype_reflection() -> ArchetypeReflectionMap {
             },
         ),
         (
+            ArchetypeName::new("rerun.archetypes.Plot2D"),
+            ArchetypeReflection {
+                display_name: "Plot 2D",
+                deprecation_summary: None,
+                scope: None,
+                view_types: &["Plot2DView"],
+                fields: vec![
+                    ArchetypeFieldReflection {
+                        name: "x",
+                        display_name: "X",
+                        component_type: "rerun.components.TensorData".into(),
+                        docstring_md: "The X coordinates. Should always be a 1-dimensional tensor.",
+                        flags: ArchetypeFieldFlags::REQUIRED,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "y",
+                        display_name: "Y",
+                        component_type: "rerun.components.TensorData".into(),
+                        docstring_md: "The Y coordinates. Should always be a 1-dimensional tensor with the same length as `x`.",
+                        flags: ArchetypeFieldFlags::REQUIRED,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "color",
+                        display_name: "Color",
+                        component_type: "rerun.components.Color".into(),
+                        docstring_md: "Color of the plot series.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "width",
+                        display_name: "Width",
+                        component_type: "rerun.components.StrokeWidth".into(),
+                        docstring_md: "Stroke width of the line series.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "name",
+                        display_name: "Name",
+                        component_type: "rerun.components.Name".into(),
+                        docstring_md: "Display name of the series.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                ],
+            },
+        ),
+        (
             ArchetypeName::new("rerun.archetypes.Points2D"),
             ArchetypeReflection {
                 display_name: "Points 2D",
@@ -3314,6 +3476,45 @@ fn generate_archetype_reflection() -> ArchetypeReflectionMap {
                         display_name: "Keypoint ids",
                         component_type: "rerun.components.KeypointId".into(),
                         docstring_md: "Optional keypoint IDs for the points, identifying them within a class.\n\nIf keypoint IDs are passed in but no [`components.ClassId`](https://rerun.io/docs/reference/types/components/class_id)s were specified, the [`components.ClassId`](https://rerun.io/docs/reference/types/components/class_id) will\ndefault to 0.\nThis is useful to identify points within a single classification (which is identified\nwith `class_id`).\nE.g. the classification might be 'Person' and the keypoints refer to joints on a\ndetected skeleton.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                ],
+            },
+        ),
+        (
+            ArchetypeName::new("rerun.archetypes.Quad3D"),
+            ArchetypeReflection {
+                display_name: "Quad 3D",
+                deprecation_summary: None,
+                scope: None,
+                view_types: &["Spatial3DView"],
+                fields: vec![
+                    ArchetypeFieldReflection {
+                        name: "thetas",
+                        display_name: "Thetas",
+                        component_type: "rerun.components.Quad3DThetas".into(),
+                        docstring_md: "Quadrotor actuator angles in radians.",
+                        flags: ArchetypeFieldFlags::REQUIRED | ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "model",
+                        display_name: "Model",
+                        component_type: "rerun.components.Quad3DModel".into(),
+                        docstring_md: "The GLB model filename.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "label",
+                        display_name: "Label",
+                        component_type: "rerun.components.Text".into(),
+                        docstring_md: "Optional text label for the quadrotor.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "show_label",
+                        display_name: "Show label",
+                        component_type: "rerun.components.ShowLabels".into(),
+                        docstring_md: "Whether the text label should be shown.",
                         flags: ArchetypeFieldFlags::UI_EDITABLE,
                     },
                 ],
@@ -3630,6 +3831,59 @@ fn generate_archetype_reflection() -> ArchetypeReflectionMap {
                         display_name: "Color",
                         component_type: "rerun.components.Color".into(),
                         docstring_md: "Optional color to use for the log line in the Rerun Viewer.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                ],
+            },
+        ),
+        (
+            ArchetypeName::new("rerun.archetypes.Trail3D"),
+            ArchetypeReflection {
+                display_name: "Trail 3D",
+                deprecation_summary: None,
+                scope: None,
+                view_types: &["Spatial3DView"],
+                fields: vec![
+                    ArchetypeFieldReflection {
+                        name: "point",
+                        display_name: "Point",
+                        component_type: "rerun.components.Trail3DPoint".into(),
+                        docstring_md: "A 3D point appended to the trail.",
+                        flags: ArchetypeFieldFlags::REQUIRED | ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "color",
+                        display_name: "Color",
+                        component_type: "rerun.components.Trail3DColor".into(),
+                        docstring_md: "How the trail color is chosen.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "radius",
+                        display_name: "Radius",
+                        component_type: "rerun.components.Radius".into(),
+                        docstring_md: "The rendered trail line radius.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "length",
+                        display_name: "Length",
+                        component_type: "rerun.components.Trail3DLength".into(),
+                        docstring_md: "Trail length for temporal and sequence timelines.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "magnitude",
+                        display_name: "Magnitude",
+                        component_type: "rerun.components.Trail3DMagnitude".into(),
+                        docstring_md: "Optional scalar used to color the trail.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "magnitude_range",
+                        display_name: "Magnitude range",
+                        component_type: "rerun.components.Trail3DMagnitudeRange".into(),
+                        docstring_md: "How the magnitude range is chosen.",
                         flags: ArchetypeFieldFlags::UI_EDITABLE,
                     },
                 ],
@@ -4244,6 +4498,38 @@ fn generate_archetype_reflection() -> ArchetypeReflectionMap {
             },
         ),
         (
+            ArchetypeName::new("rerun.blueprint.archetypes.HorizontalAxis"),
+            ArchetypeReflection {
+                display_name: "Horizontal axis",
+                deprecation_summary: None,
+                scope: Some("blueprint"),
+                view_types: &[],
+                fields: vec![
+                    ArchetypeFieldReflection {
+                        name: "range",
+                        display_name: "Range",
+                        component_type: "rerun.components.Range1D".into(),
+                        docstring_md: "The range of the axis.\n\nIf unset, the range will be automatically determined based on the queried data.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "zoom_lock",
+                        display_name: "Zoom lock",
+                        component_type: "rerun.blueprint.components.LockRangeDuringZoom".into(),
+                        docstring_md: "If enabled, the horizontal axis range will remain locked to the specified range when zooming.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "invert",
+                        display_name: "Invert",
+                        component_type: "rerun.blueprint.components.Enabled".into(),
+                        docstring_md: "If enabled, the horizontal axis direction is inverted.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                ],
+            },
+        ),
+        (
             ArchetypeName::new("rerun.blueprint.archetypes.LineGrid3D"),
             ArchetypeReflection {
                 display_name: "Line grid 3D",
@@ -4756,6 +5042,38 @@ fn generate_archetype_reflection() -> ArchetypeReflectionMap {
                         display_name: "Time selection",
                         component_type: "rerun.blueprint.components.AbsoluteTimeRange".into(),
                         docstring_md: "Selects a range of time on the time panel.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                ],
+            },
+        ),
+        (
+            ArchetypeName::new("rerun.blueprint.archetypes.VerticalAxis"),
+            ArchetypeReflection {
+                display_name: "Vertical axis",
+                deprecation_summary: None,
+                scope: Some("blueprint"),
+                view_types: &[],
+                fields: vec![
+                    ArchetypeFieldReflection {
+                        name: "range",
+                        display_name: "Range",
+                        component_type: "rerun.components.Range1D".into(),
+                        docstring_md: "The range of the axis.\n\nIf unset, the range will be automatically determined based on the queried data.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "zoom_lock",
+                        display_name: "Zoom lock",
+                        component_type: "rerun.blueprint.components.LockRangeDuringZoom".into(),
+                        docstring_md: "If enabled, the vertical axis range will remain locked to the specified range when zooming.",
+                        flags: ArchetypeFieldFlags::UI_EDITABLE,
+                    },
+                    ArchetypeFieldReflection {
+                        name: "invert",
+                        display_name: "Invert",
+                        component_type: "rerun.blueprint.components.Enabled".into(),
+                        docstring_md: "If enabled, the vertical axis direction is inverted.",
                         flags: ArchetypeFieldFlags::UI_EDITABLE,
                     },
                 ],

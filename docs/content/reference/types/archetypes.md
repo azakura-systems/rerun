@@ -39,6 +39,8 @@ This page lists all built-in archetypes.
 ## Plotting
 
 * [`BarChart`](archetypes/bar_chart.md): A bar chart.
+* [`Heatmap2D`](archetypes/heatmap2d.md): A 2D scalar field rendered as a colormapped heatmap.
+* [`Plot2D`](archetypes/plot2d.md): A static 2D plot with explicit X/Y coordinates.
 * [`Scalars`](archetypes/scalars.md): One or more double-precision scalar values, e.g. for use for time-series plots.
 * [`SeriesLines`](archetypes/series_lines.md): Define the style properties for one or more line series in a chart.
 * [`SeriesPoints`](archetypes/series_points.md): Define the style properties for one or more point series (scatter plot) in a chart.
@@ -66,6 +68,8 @@ This page lists all built-in archetypes.
 * [`LineStrips3D`](archetypes/line_strips3d.md): 3D line strips with positions and optional colors, radii, labels, etc.
 * [`Mesh3D`](archetypes/mesh3d.md): A 3D triangle mesh as specified by its per-mesh and per-vertex properties.
 * [`Points3D`](archetypes/points3d.md): A 3D point cloud with positions and optional colors, radii, labels, etc.
+* [`Quad3D`](archetypes/quad3d.md): A quadrotor model rendered from local GLB assets.
+* [`Trail3D`](archetypes/trail3d.md): A time-windowed 3D trail built from logged points.
 
 ## Text
 

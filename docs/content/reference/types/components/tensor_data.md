@@ -47,4 +47,6 @@ Struct(
 ## Used by
 
 * [`BarChart`](../archetypes/bar_chart.md)
+* [`Heatmap2D`](../archetypes/heatmap2d.md)
+* [`Plot2D`](../archetypes/plot2d.md)
 * [`Tensor`](../archetypes/tensor.md)

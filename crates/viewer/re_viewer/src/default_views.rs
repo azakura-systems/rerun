@@ -41,6 +41,16 @@ fn populate_view_class_registry_with_builtin(
         app_options,
         fallback_registry,
     )?;
+    view_class_registry.add_class::<re_view_plot2d::Plot2DView>(
+        reflection,
+        app_options,
+        fallback_registry,
+    )?;
+    view_class_registry.add_class::<re_view_heatmap2d::Heatmap2DView>(
+        reflection,
+        app_options,
+        fallback_registry,
+    )?;
     #[cfg(feature = "map_view")]
     view_class_registry.add_class::<re_view_map::MapView>(
         reflection,

@@ -25,4 +25,5 @@ FixedSizeList(2 x non-null Float64)
 
 * [`DepthImage`](../archetypes/depth_image.md)
 * [`EncodedDepthImage`](../archetypes/encoded_depth_image.md)
+* [`Heatmap2D`](../archetypes/heatmap2d.md)
 * [`Tensor`](../archetypes/tensor.md)

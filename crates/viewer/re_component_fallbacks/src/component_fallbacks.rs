@@ -458,6 +458,32 @@ pub fn archetype_field_fallbacks(registry: &mut FallbackProviderRegistry) {
         },
     );
 
+    // Heatmap2D
+    registry.register_component_fallback_provider(
+        archetypes::Heatmap2D::descriptor_value_range().component,
+        |ctx| {
+            if let Some(((_time, row_id), tensor)) = ctx
+                .recording()
+                .latest_at_component::<components::TensorData>(
+                    ctx.target_entity_path,
+                    &ctx.query,
+                    archetypes::Heatmap2D::descriptor_values().component,
+                )
+            {
+                let tensor_cache_key = re_log_types::hash::Hash64::hash(row_id);
+                let tensor_stats = ctx
+                    .store_ctx()
+                    .memoizer_read_or_compute::<TensorStatsCache, _, _>(&TensorStatsAccessor {
+                        tensor_cache_key,
+                        tensor: &tensor,
+                    });
+                tensor_data_range_heuristic(&tensor_stats, tensor.dtype())
+            } else {
+                components::ValueRange::new(0.0, 1.0)
+            }
+        },
+    );
+
     // TextDocument
     registry.register_component_fallback_provider(
         archetypes::TextDocument::descriptor_media_type().component,

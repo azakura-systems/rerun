@@ -24,6 +24,7 @@ from .geo_points import GeoPoints
 from .graph_edges import GraphEdges
 from .graph_nodes import GraphNodes
 from .grid_map import GridMap
+from .heatmap2d import Heatmap2D
 from .image import Image
 from .instance_poses3d import InstancePoses3D
 from .line_strips2d import LineStrips2D
@@ -34,8 +35,10 @@ from .mcap_schema import McapSchema
 from .mcap_statistics import McapStatistics
 from .mesh3d import Mesh3D
 from .pinhole import Pinhole
+from .plot2d import Plot2D
 from .points2d import Points2D
 from .points3d import Points3D
+from .quad3d import Quad3D
 from .recording_info import RecordingInfo
 from .scalars import Scalars
 from .segmentation_image import SegmentationImage
@@ -46,6 +49,7 @@ from .state_configuration import StateConfiguration
 from .tensor import Tensor
 from .text_document import TextDocument
 from .text_log import TextLog
+from .trail3d import Trail3D
 from .transform3d import Transform3D
 from .transform_axes3d import TransformAxes3D
 from .video_frame_reference import VideoFrameReference
@@ -75,6 +79,7 @@ __all__ = [
     "GraphEdges",
     "GraphNodes",
     "GridMap",
+    "Heatmap2D",
     "Image",
     "InstancePoses3D",
     "LineStrips2D",
@@ -85,8 +90,10 @@ __all__ = [
     "McapStatistics",
     "Mesh3D",
     "Pinhole",
+    "Plot2D",
     "Points2D",
     "Points3D",
+    "Quad3D",
     "RecordingInfo",
     "Scalars",
     "SegmentationImage",
@@ -97,6 +104,7 @@ __all__ = [
     "Tensor",
     "TextDocument",
     "TextLog",
+    "Trail3D",
     "Transform3D",
     "TransformAxes3D",
     "VideoFrameReference",

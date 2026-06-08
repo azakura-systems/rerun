@@ -22,6 +22,7 @@ Utf8
 
 ## Used by
 
+* [`Plot2D`](../archetypes/plot2d.md)
 * [`RecordingInfo`](../archetypes/recording_info.md)
 * [`SeriesLines`](../archetypes/series_lines.md)
 * [`SeriesPoints`](../archetypes/series_points.md)

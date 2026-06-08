@@ -1,0 +1,18 @@
+namespace rerun.blueprint.views;
+
+/// A view for 2D scalar fields rendered as colormapped heatmaps.
+table Heatmap2DView (
+    "attr.rerun.view_identifier": "Heatmap2D"
+) {
+    /// Configures the horizontal axis of the heatmap.
+    axis_x: rerun.blueprint.archetypes.HorizontalAxis (order: 500);
+
+    /// Configures the vertical axis of the heatmap.
+    axis_y: rerun.blueprint.archetypes.VerticalAxis (order: 1000);
+
+    /// Configures how scalars are mapped to color.
+    scalar_mapping: rerun.blueprint.archetypes.TensorScalarMapping (order: 2000);
+
+    /// Configures the background of the plot.
+    background: rerun.blueprint.archetypes.PlotBackground (order: 3000);
+}
